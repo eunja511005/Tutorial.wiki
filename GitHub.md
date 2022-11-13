@@ -20,6 +20,26 @@
 ![image](https://user-images.githubusercontent.com/118089135/201503493-24d4e8c4-5f8c-4798-9145-e7773b67d199.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/201503528-98ce31ad-d25f-4c9c-ab0c-c5e348b45330.png)
+---
+---
+# Access Token 생성
+![image](https://user-images.githubusercontent.com/118089135/201505824-556c338b-2db1-4710-baee-402859bb3f9b.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/201505801-3b973937-1b98-4b2d-aa2e-373095284891.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/201505729-9bdb6229-3eb5-40ab-a9d5-231c50cdf9ae.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/201505867-da5cf5de-346f-4bf4-b385-007e081d0dec.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/201505881-c909c074-9d19-4e0b-97be-57898882e6f3.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/201505909-7797746b-a470-4d24-bb70-2344e7008827.png)
+---
+### git remote set-url origin https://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@github.com/eunja511005/Tutorial.git
+---
+![image](https://user-images.githubusercontent.com/118089135/201506142-362c485d-be7e-4be5-9649-fea93326eaab.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/201506166-7961ed91-079f-42cf-a106-747aae101495.png)
 
 
 
