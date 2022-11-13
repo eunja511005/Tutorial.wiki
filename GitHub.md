@@ -1,4 +1,6 @@
 # GitHub 계정 생성
+![image](https://user-images.githubusercontent.com/118089135/201505117-db4e1a39-f457-49fb-9e53-58596d52899b.png)
+---
 ![image](https://user-images.githubusercontent.com/118089135/201503680-944439ee-29e0-4679-aa52-162036a0b64a.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/201503696-cd4a21ef-3134-40fb-b549-0c8f4012ace5.png)
