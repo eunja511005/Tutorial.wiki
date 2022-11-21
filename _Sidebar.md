@@ -3,3 +3,4 @@
   * [[Spring Boot]]
   * [[Eclipse]]
   * [[MySQL]]
+  * [[Spring Boot Starter를 이용한 Dependencies 추가]]
