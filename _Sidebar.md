@@ -5,5 +5,5 @@
   * [[jsp 연동]]
   * [[GitHub Commit&Push]]
   * [[Exception 처리 - Dynamic Error Pages 만들기]]
-  * [[MySQL 연동]]
+  * [[MySQL 설치]]
   * [[Spring Boot Starter를 이용한 Dependencies 추가]]
