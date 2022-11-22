@@ -2,6 +2,6 @@
   * [[GitHub]]
   * [[Spring Boot]]
   * [[Eclipse]]
-  * [[MySQL]]
-  * [[Spring Boot Starter를 이용한 Dependencies 추가]]
   * [[jsp 연동]]
+  * [[MySQL 연동]]
+  * [[Spring Boot Starter를 이용한 Dependencies 추가]]
