@@ -6,4 +6,5 @@
   * [[GitHub Commit&Push]]
   * [[Exception 처리 - Dynamic Error Pages 만들기]]
   * [[MySQL 설치]]
+  * [[MyBatis 연동]]
   * [[Spring Boot Starter를 이용한 Dependencies 추가]]
