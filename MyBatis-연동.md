@@ -55,9 +55,9 @@ spring.sql.init.mode=always
 </configuration>
 ```
 ---
-# DAO 생성
+# Mapper.java 생성
 ```
-package com.eun.tutorial.dao;
+package com.eun.tutorial.mapper;
 
 import java.util.List;
 
@@ -66,7 +66,7 @@ import org.apache.ibatis.annotations.Mapper;
 import com.eun.tutorial.dto.Book;
 
 @Mapper
-public interface TestDao {
+public interface TestMapper {
     List<Book> getBookLists();
 }
 ```
