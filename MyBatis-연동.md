@@ -77,7 +77,7 @@ public interface TestMapper {
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="com.eun.tutorial.dao.TestDao">
+<mapper namespace="com.eun.tutorial.dao.TestMapper">
 
   <select id="getBookLists" resultType="com.eun.tutorial.dto.Book">
   	SELECT * FROM book;
