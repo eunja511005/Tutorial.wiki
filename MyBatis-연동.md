@@ -96,3 +96,9 @@ create table book (id INT AUTO_INCREMENT, isbn varchar(255), name varchar(255), 
 insert into book(isbn, name, author) values ('isbn1', 'name1', 'author1');
 insert into book(isbn, name, author) values ('isbn2', 'name2', 'author2');
 ```
+---
+# 결과 확인
+```
+http://localhost:8080/book/viewBooks
+```
+![image](https://user-images.githubusercontent.com/118089135/203260930-8e9ae1bd-31be-46d8-9496-a760020b8e3c.png)
