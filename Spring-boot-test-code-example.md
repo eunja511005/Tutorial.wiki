@@ -76,3 +76,105 @@ class MyWebMvcControllerJTest {
 
 }
 ```
+# 테스트 코드 작성 - MockMvc 재정의
+```
+package com.eun.tutorial.controller;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.nio.charset.StandardCharsets;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
+import org.springframework.http.converter.StringHttpMessageConverter;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
+@AutoConfigureMockMvc
+class MainControllerJTest {
+	
+	@Autowired
+	MainController mainController;
+	
+	@Autowired
+	MockMvc mockMvc;
+	
+	@Test
+	public void contextLoads() throws Exception {
+		assertThat(mainController).isNotNull();
+	}
+	
+	@Test
+	@DisplayName("MyWebMvcConfigurer.java 파일에서 CharacterEncodingFilter 설정 후 HTTP Get 방식에서 Request Param 전달 시 한글 안 깨짐")
+	public void hello() throws Exception {
+		String name = "홍길동";
+		
+		MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get("/reqParam")
+								.param("name", name)
+								)
+								.andDo(print())
+								.andExpect(status().isOk())	
+								.andReturn();
+		
+		String responseBody = mvcResult.getResponse().getContentAsString();
+		
+		assertEquals("Hello, "+name, responseBody);
+		
+	}
+	
+	@Test
+	@DisplayName("MyWebMvcConfigurer.java 파일에서 CharacterEncodingFilter 설정 후 HTTP Post 방식에서 Request Param 전달 시 한글 안 깨짐")
+	public void hello2() throws Exception {
+		String name = "홍길동";
+		
+		MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.post("/reqParam")
+								.param("name", name)
+								.contentType("text/plain;charset=UTF-8")
+								.with(csrf())
+								)
+								.andDo(print())
+								.andExpect(status().isOk())	
+								.andReturn();
+		
+		String responseBody = mvcResult.getResponse().getContentAsString();
+		
+		assertEquals("Hello, "+name, responseBody);
+		
+	}
+	
+	@Test
+	@DisplayName("MockMvc 생성시 MessageConverters를 추가해줘야 HTTP Get 방식에서 Request Param 전달 시 한글 안 깨짐")
+	public void hello3() throws Exception {
+		String name = "홍길동";
+		
+		MockMvc mockMvc = MockMvcBuilders.standaloneSetup(MainController.class)
+//							.addInterceptors(null)
+							.setMessageConverters(new StringHttpMessageConverter(StandardCharsets.UTF_8))
+							.build();
+		
+		MvcResult mvcResult = mockMvc.perform(MockMvcRequestBuilders.get("/reqParam")
+								.param("name", name)
+								)
+								.andDo(print())
+								.andExpect(status().isOk())	
+								.andReturn();
+		
+		String responseBody = mvcResult.getResponse().getContentAsString();
+		
+		assertEquals("Hello, "+name, responseBody);
+		
+	}
+}
+
+```
