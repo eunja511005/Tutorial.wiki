@@ -58,3 +58,5 @@ public class MainController {
 ```
 워크스페이스 : C:\ywbest\workspace
 ```
+# 자동완성 설정
+![image](https://user-images.githubusercontent.com/118089135/203670598-d0a998dc-0717-43cc-91ba-e2329aff92d0.png)
