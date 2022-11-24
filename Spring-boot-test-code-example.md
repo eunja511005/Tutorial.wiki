@@ -8,7 +8,5 @@ https://spring.io/guides/gs/testing-web/
 ---
 ![image](https://user-images.githubusercontent.com/118089135/203663609-f164ebda-aa11-49e1-8a2c-489c8bbdd318.png)
 ---
-![image](https://user-images.githubusercontent.com/118089135/203663805-ef10e9bd-0bfd-43c8-aab0-766c5016199e.png)
----
-![image](https://user-images.githubusercontent.com/118089135/203663853-b9008d45-8cbf-43cf-a9d4-a108eea4e902.png)
+![image](https://user-images.githubusercontent.com/118089135/203669841-31ffd873-6447-485d-af4a-853359cc898c.png)
 ---
