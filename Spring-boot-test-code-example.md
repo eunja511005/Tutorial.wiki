@@ -3,10 +3,76 @@
 https://spring.io/guides/gs/testing-web/
 ```
 ---
-# 
+# 테스트 클래스 생성
 ![image](https://user-images.githubusercontent.com/118089135/203663570-16eb2be4-6391-4555-baa2-50f564b9843a.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/203663609-f164ebda-aa11-49e1-8a2c-489c8bbdd318.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/203669841-31ffd873-6447-485d-af4a-853359cc898c.png)
 ---
+---
+# 테스트 코드 작성
+```
+@WebMvcTest : 테스트에서 Spring Boot는 전체 컨텍스트가 아닌 웹 레이어 만 인스턴스화.
+              여러 컨트롤러가 있는 응용 프로그램에서는 하나의 컨트롤러만 인스턴스화하도록 요청할 수도 있습니다.
+```
+```
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+
+import com.eun.tutorial.dto.Book;
+import com.eun.tutorial.service.BookService;
+
+@WebMvcTest(MyWebMvcController.class)
+class MyWebMvcControllerJTest {
+
+	@Autowired
+	private MockMvc mockMvc;
+
+	@MockBean
+	private BookService service;
+
+	@Test
+	@DisplayName("viewBooks 호출시 view-books 페이지를 리턴하고 데이터는 모킹된 데이터가 맞는지 확인")
+	public void getBooks() throws Exception {
+		List<Book> bookList = new ArrayList<Book>();
+		Book book1 = Book.builder()
+				.isbn("isbn1")
+				.name("name1")
+				.author("author1")
+				.build();
+		Book book2 = Book.builder()
+				.isbn("isbn2")
+				.name("name2")
+				.author("author2")
+				.build();
+		bookList.add(book1);
+		bookList.add(book2);
+		
+		when(service.getBooks()).thenReturn(bookList);
+		MvcResult mvcResult = this.mockMvc.perform(get("/book/viewBooks").with(csrf()))
+		.andDo(print())
+		.andExpect(status().isOk())
+		.andReturn();
+		
+		assertEquals(bookList, (List<Book>) mvcResult.getModelAndView().getModelMap().get("books"));
+		assertEquals("view-books", mvcResult.getModelAndView().getViewName());
+	}
+
+}
+```
