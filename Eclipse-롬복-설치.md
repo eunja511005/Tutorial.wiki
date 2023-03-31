@@ -1,7 +1,7 @@
 # 롬복 설치
 ```
 관리자 권한으로 커멘드 실행
-cd C:\Users\박범수\.m2\repository\org\projectlombok\lombok\1.18.24
+cd C:\Users\ywbes\.m2\repository\org\projectlombok\lombok\1.18.24
 java -jar lombok-1.18.24.jar <= 제대로 설치 되면 이클립스 폴더에 jar 자동 생성 됨
 이클립스 리스타트
 ```
