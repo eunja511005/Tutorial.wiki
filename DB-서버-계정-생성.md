@@ -2,9 +2,11 @@
 ```
 [중요] 패스워드는 복잡성 만족해야 하고 큰 따움표로 묶어 주어야 한다.
 
-CREATE USER wasadmin IDENTIFIED BY "*************" DEFAULT TABLESPACE ADMIN;
+CREATE USER wasadmin IDENTIFIED BY "*************" DEFAULT TABLESPACE ADMIN; -- 유저 생
 
-GRANT dwrole TO wasadmin;
+GRANT dwrole TO wasadmin; -- 권한 부여
+
+alter user wasadmin quota 5G on USERS; -- wasadmin 유저가 5G 테이블 스페이스 사용 가능토록 설정
 ```
 
 ### 테이블 생성
@@ -34,6 +36,8 @@ COMMENT ON COLUMN emp.hiredate IS '입사일';
 COMMENT ON COLUMN emp.sal IS '급여';
 COMMENT ON COLUMN emp.comm IS '보너스';
 COMMENT ON COLUMN emp.deptno IS '부서코드';
+
+INSERT INTO emp VALUES(7839, 'KING', 'PRESIDENT', NULL, TO_DATE('1981-11-17', 'yyyy-mm-dd'), 5000, NULL, 10);
 ```
 
 ### wasadmin 유저로 접속 후 아래 쿼리문들 수행 해 봄
