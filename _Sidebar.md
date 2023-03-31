@@ -1,4 +1,5 @@
 ### [[기본 환경 세팅]]
+  * [[로컬 환경 세팅]]
   * [[GitHub]]
   * [[Spring Boot]]
   * [[Eclipse]]
