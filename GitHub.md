@@ -42,4 +42,6 @@
 ![image](https://user-images.githubusercontent.com/118089135/201506166-7961ed91-079f-42cf-a106-747aae101495.png)
 
 
+### push 할때 아이디/패스워드 오류 발생시 다시 세팅
+![image](https://user-images.githubusercontent.com/118089135/229124159-4f0456f9-8172-40fa-aa50-b6eabaf97562.png)
 
