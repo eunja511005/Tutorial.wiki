@@ -47,33 +47,3 @@ SELECT * FROM user_objects;
 SELECT * FROM tab;
 SELECT * FROM user_tab_columns;
 ```
-
-### 자바 프로그램에서 연결 테스트
-```
-- 사전 준비 : 아래 파일을 다운
-1. ojdbc8.jar
-2. oraclepki.jar
-3. osdt_cert.jar
-4. osdt_core.jar
-
-import java.sql.Connection;
-import java.sql.DriverManager;
-
-public class JdbcConection {
-	public Connection getConnection() {
-		Connection con = null;
-		try {
-			Class.forName("oracle.jdbc.driver.OracleDriver");
-			String url = "jdbc:oracle:thin:@DB이름_medium?TNS_ADMIN=지갑폴더경로";
-			String user = "ADMIN";
-			String password = "데이터베이스 계정 비밀번호";
-			con = DriverManager.getConnection(url, user, password);
-			
-		} catch(Exception e){
-			e.printStackTrace();
-		}
-		return con;
-	}
-}
-```
-![image](https://user-images.githubusercontent.com/118089135/229005914-10c715b1-d579-47e8-a1cc-4895e308ba23.png)
