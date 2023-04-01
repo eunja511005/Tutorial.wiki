@@ -14,8 +14,8 @@
   * [[Spring Security - CSRF 토큰]]
   * [[Spring Security - XSS 방지1]]
   * [[Spring boot test code example]]
-  * [[Spring Security - 로그인]]
   * [[이클립스 gradle 환경 추가]]
+  * [[H2 DB 연결]]
 
 ### [[모바일]]
   * [[개발환경]]
@@ -32,4 +32,4 @@
   * [[서비스 재시작]]
   * [[크론탭 설치 및 사용]]
   * [[간단한 웹화면 만들기]]
-  * [[H2 DB 연결]]
+  * [[Spring Security - 로그인]]
