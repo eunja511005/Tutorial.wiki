@@ -320,3 +320,30 @@ public class UserDetailsServiceImpl implements UserDetailsService {
         return new BCryptPasswordEncoder();
     }
 ```
+
+### 12. 구현 내용
+```
+- http://localhost:8080 입력시 로그인 화면으로 이동 됨
+- 테스트 입력한 맞는 인증 정보 입력 시 메인 페이지로 이동('/')
+- 잘못된 인증 정보 입력시 로그 화면으로 다시 이동('/login')
+```
+![image](https://user-images.githubusercontent.com/118089135/229323510-588b753a-cfea-4f04-934a-a6f7bfffae73.png)
+
+
+### 13. git main 브랜치에 반영
+```
+- 로컬에서 서버로 푸쉬
+cd D:\Users\ywbes\git\Tutorial
+git status
+git add src/test/java/com/eun/tutorial/TutorialApplicationTests.java
+git status
+git commit -m ":new: spring security 활용 로그인 기능 추가"
+git push
+
+- 서버에 commit 확인
+https://github.com/eunja511005/Tutorial
+```
+![image](https://user-images.githubusercontent.com/118089135/229323570-8327b6cc-2262-4806-baae-e61df3e05dfb.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/229323624-7ee448ae-39bc-41b2-a270-6769e234fe00.png)
+
