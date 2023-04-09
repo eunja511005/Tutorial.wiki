@@ -1,0 +1,61 @@
+### 로그인 시 /signin 으로 이동 하도록 설정
+```
+- 로그인 페이지 URL 설정
+  . /Tutorial/src/main/java/com/eun/tutorial/config/MyWebSecurityConfigurerAdapter.java
+- 로그인 페이지 URL에 해당하는 controller 설정
+  . /Tutorial/src/main/java/com/eun/tutorial/controller/MyWebInitController.java 
+- JSP 페이지 prefix, suffix 설정
+  . /Tutorial/src/main/resources/application.properties
+```
+![image](https://user-images.githubusercontent.com/118089135/230800607-a70bd106-611d-4f5c-8460-df2aa71056bf.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230800675-8c0b222f-affe-46f1-9a58-a84d0446f958.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230800728-c420adc7-343b-4e9d-87f4-5a68b5a76129.png)
+
+### html 소스 다운 로드 및 프로젝트로 복사
+```
+- 접속 주소 : https://getbootstrap.com/
+- Examples 탭 클릭
+- 다운로드
+- 압축해제
+- bootstrap-5.3.0-alpha3-examples.zip\bootstrap-5.3.0-alpha3-examples\sign-in 디렉토리로 이동
+- index.html 파일 열어서 내용 복사 후 /Tutorial/src/main/webapp/WEB-INF/signin.jsp 파일 만든 후 붙여 넣기
+- sign-in.css 복사(webapp 하위로 일단 복사하고 나중에 css 디렉토리 하위로 바꾸고 jsp 파일 내부에서 참조 위치도 css 하위로 바꿔야 함)
+- asset 디렉토리 복사
+```
+![image](https://user-images.githubusercontent.com/118089135/230799909-f7e02aad-cab1-4022-a152-ef20d7102f8d.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230799944-cb2e43ef-25d6-46e2-ae61-32f4bc0078bc.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230800000-c0e90dc3-f075-47ea-8979-9ef8139c5f45.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230800098-9cda22b0-79ab-45ad-950f-387e8db15d34.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230800049-af6cab2b-176a-498c-8041-d6cf5d0d9dd9.png)
+---
+
+### 결과 확인
+```
+http://localhost:8080/
+```
+![image](https://user-images.githubusercontent.com/118089135/230800888-4f653aee-28cf-4b8a-bf26-56fbfac3b550.png)
+
+
+### Commit & Push
+```
+- Git CMD 실행
+- d:
+- cd D:\Users\ywbes\git\Tutorial
+- git status
+- git add
+- git commit
+- commit 메세지 수정
+- 저장후 note++ 종료
+- git push
+- 업로드 확인 : https://github.com/eunja511005/Tutorial
+```
+![image](https://user-images.githubusercontent.com/118089135/230801146-3d76fc68-5f28-41e4-b1ac-99bb654dc34c.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230801236-fef91424-790b-4057-a74a-a7500cbe540b.png)
+
