@@ -45,3 +45,9 @@
 ### push 할때 아이디/패스워드 오류 발생시 다시 세팅
 ![image](https://user-images.githubusercontent.com/118089135/229124159-4f0456f9-8172-40fa-aa50-b6eabaf97562.png)
 
+
+### Github Notepad++ 연결
+```
+git config --global core.editor "'D:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"
+```
+![image](https://user-images.githubusercontent.com/118089135/230801445-4dda3906-111d-4cde-9de5-44c319dae1e1.png)
