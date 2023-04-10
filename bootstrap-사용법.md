@@ -16,6 +16,11 @@
 12. 그래서 Grid 먼저 알아야 한다.(어떤 페이지에 여러개 주자가 있을때 각 주제 별로 container 하나하나로 만들어 준다.)
   container > row > col
 13. layout > grid 로 이동하여 참고
+14. visual studio code에서 단축키
+  ".container + tab"
+  ".row + tab" 
+  ".col-md-4 + tab"
+15. body 안에 단축키 이용해서 container > row > col 작성
 <div class="container text-center">
   <div class="row">
     <div class="col-sm-8">col-sm-8</div>
@@ -27,11 +32,8 @@
     <div class="col-sm">col-sm</div>
   </div>
 </div>
-14. visual studio code에서 단축키
-  ".container + tab"
-  ".row + tab" 
-  ".col-md-4 + tab"
-15. 
+16. 정상 확인
+  . test.html 우클릭 > Open in other browser > Google Chrome
 ```
 ![image](https://user-images.githubusercontent.com/118089135/230805802-9fd8640b-2a4f-49d8-a6f0-6b85e91cd2f1.png)
 ---
@@ -39,6 +41,21 @@
 ---
 ![image](https://user-images.githubusercontent.com/118089135/230806728-189d8c8b-f545-408b-88f1-8414d6cf864f.png)
 ---
-![image](https://user-images.githubusercontent.com/118089135/230807803-a1f884a7-9fc8-41b0-9f05-8440d3648365.png)
+![image](https://user-images.githubusercontent.com/118089135/230809398-5191712c-e21c-40a3-8052-38ae3f1b4480.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/230808493-8ebdb65c-8887-42f1-830f-fcebb7a639cc.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230809647-8b8dd66a-5874-4ecd-901d-81626353d70c.png)
+
+### 로그인 페이지 그리기
+```
+- login.html 생성
+- ! + tab
+- 헤더와 바디에 부트 스트랩 css, js 추가
+    <link href="../bootstrap-5.3.0-alpha3-dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="../bootstrap-5.3.0-alpha3-dist/js/bootstrap.bundle.min.js"></script>
+- Forms > Form control 참고
+
+```
+![image](https://user-images.githubusercontent.com/118089135/230810317-e95043e3-b4df-4d84-a492-71772c8bf9c1.png)
+---
