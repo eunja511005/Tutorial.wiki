@@ -15,7 +15,9 @@
 - json 형태 데이터 주고 받을 수 있도록 의존성 추가
   . pom.xml 파일 수정
 - ajax로 로그인 요청 시 json 형태로 리턴
-
+- 크롬 개발자 도구에서 /signin post 방식으로 호출시 csrf 토큰 정상 호출 여부 확인
+  . X-XSRF-TOKEN : 816fc229-a5fb-4b27-ad2d-2aa9cfe399c4
+- 로그인 성공시 정상 페이지 이동 확인
 ```
 !![image](https://user-images.githubusercontent.com/118089135/230835613-5e035bdf-f3cd-41cf-a2a1-40cf20d9204b.png)
 ---
@@ -32,8 +34,12 @@
 ![image](https://user-images.githubusercontent.com/118089135/230837595-188d24c4-070f-478f-9083-7eedd981d7bb.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/230838096-bfb086ee-b56e-4cf2-981a-eebeb21c4c40.png)
-
-
+---
+![image](https://user-images.githubusercontent.com/118089135/230839236-b9a93383-fa6e-4f99-ae1e-13da92e1d48e.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230838987-8e538c17-d176-4527-a405-592cb2cb4c60.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230839403-08eb4e38-6ecb-4736-abcc-e49652739b3e.png)
 
 ### html 소스 다운 로드 및 프로젝트로 복사
 ```
