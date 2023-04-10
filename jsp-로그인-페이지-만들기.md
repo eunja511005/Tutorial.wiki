@@ -59,3 +59,18 @@ http://localhost:8080/
 ---
 ![image](https://user-images.githubusercontent.com/118089135/230801236-fef91424-790b-4057-a74a-a7500cbe540b.png)
 
+
+### 다른 로그인 페이지 참고
+```
+- 구글에서 검색 : bootstrap signin signup
+- 복사
+- login.jsp 파일 만들기
+- i + tab
+- 
+- .container + tab
+- 붙여 넣기
+```
+![image](https://user-images.githubusercontent.com/118089135/230813247-c7b05058-fac1-44d8-95f0-bc4a62eea06b.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230813371-63a0c206-8e6f-43f3-9e53-f22131270d78.png)
+
