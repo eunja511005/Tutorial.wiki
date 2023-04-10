@@ -55,7 +55,11 @@
     <link href="../bootstrap-5.3.0-alpha3-dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="../bootstrap-5.3.0-alpha3-dist/js/bootstrap.bundle.min.js"></script>
 - Forms > Form control 참고
+- .container + 탭
+- 복사한 폼 붙여 넣기
+- 수정
 
 ```
 ![image](https://user-images.githubusercontent.com/118089135/230810317-e95043e3-b4df-4d84-a492-71772c8bf9c1.png)
 ---
+![image](https://user-images.githubusercontent.com/118089135/230810781-bbe8b3fc-355f-449f-81d6-4dea6cddabba.png)
