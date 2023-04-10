@@ -95,13 +95,84 @@ export LANG=ko_KR.UTF-8
 Esc
 wq
 source /etc/profile
+
+5. 오라클 클라우드 포트 열기(이거 안해주면 타임아웃 오류 남)
+firewall-cmd --permanent --add-port=8080/tcp
+firewall-cmd --reload
+
+6. 오라클 클라우드에서도 수신 규칙 추가
+- 컴퓨트 > 인스턴스 > 서브넷 클릭 > 좌측 보안 목록 클릭
+- 보안목록 세부정보 페이지로 이동
+- 수신규칙 추가 : 
+  1) 소스 CIDR부분에 0.0.0.0/0 추가
+  2) 대상포트 범위에 8080추가
+  3) 설명에 간단하게 무슨포트인지를 적어놓습니다.
+    ※ 0.0.0.0/0 은 모든아이피의 접속을 허용하겠다는 뜻입니다.
+
+sudo iptables -I INPUT 1 -p tcp --dport 80 -j ACCEPT
+sudo iptables -I INPUT 1 -p tcp --dport 443 -j ACCEPT
+sudo iptables --list
+
+
+
+7. 톰캣 실행
+/usr/local/lib/tomcat/bin/startup.sh
+
+8. 자신의 ip 확인
+ifconfig
+
+9. 톰캣 접속 확인
+http://193.123.233.105:8080/
+curl -X GET http://localhost:8080
+
+10. 톰캣 중지
+/usr/local/lib/tomcat/bin/shutdown.sh
 ```
 
 ### 메이븐 설치 하기
 ```
+cd /home/opc/download
+wget https://dlcdn.apache.org/maven/maven-3/3.9.1/binaries/apache-maven-3.9.1-bin.tar.gz
+tar -zxvf /home/opc/download/apache-maven-3.9.1-bin.tar.gz
+mv /home/opc/download/apache-maven-3.9.1 /usr/local/lib
+cd /usr/local/lib
+mv /usr/local/lib/apache-maven-3.9.1 /usr/local/lib/maven
+
+- 환경 변수
+JAVA_HOME=/home/opc/java/openjdk-8u342-b07
+JRE_HOME=$JAVA_HOME/jre
+
+CATALINA_HOME=/usr/local/lib/tomcat
+
+M2_HOME=/usr/local/lib/maven
+MAVEN_HOME=/usr/local/lib/maven
+
+CLASSPATH=.:$JAVA_HOME/lib/tools.jar:$CATALINA_HOME/lib/jsp-api.jar:$CATALINA_HOME/webapps/ROOT/WEB-INF/lib/servlet-api.jar:$CATALINA_HOME/webapps/ROOT/*
+
+PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin:$CATALINA_HOME/bin:${M2_HOME}/bin
+
+export JAVA_HOME
+export JRE_HOME
+export M2_HOME
+export MAVEN_HOME
+export CLASSPATH CATALINA_HOME
+export LANG=ko_KR.UTF-8
+
+- 환경 변수 적용 
+source /etc/profile
+
+- 확인
+mvn -version
 ```
 
 ### GitHub 설치 하기
 ```
-
+sudo yum install git
+git --version
+mkdir git
+chmod 777 git
+cd git
+git clone https://github.com/eunja511005/Tutorial.git
+cd Tutorial
+git status
 ```
