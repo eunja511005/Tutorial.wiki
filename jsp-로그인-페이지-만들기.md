@@ -66,7 +66,9 @@ http://localhost:8080/
 - 복사
 - login.jsp 파일 만들기
 - i + tab
-- 
+- 헤더와 바디에 부트 스트랩 css, js 추가
+    <link href="../bootstrap-5.3.0-alpha3-dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="../bootstrap-5.3.0-alpha3-dist/js/bootstrap.bundle.min.js"></script>
 - .container + tab
 - 붙여 넣기
 ```
