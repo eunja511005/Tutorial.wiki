@@ -60,3 +60,6 @@ public class MainController {
 ```
 # 자동완성 설정
 ![image](https://user-images.githubusercontent.com/118089135/203670598-d0a998dc-0717-43cc-91ba-e2329aff92d0.png)
+
+### serialVersionUID 자동 생성
+![image](https://user-images.githubusercontent.com/118089135/230896594-b7da90cc-ec59-4211-a18d-acd4038df9a8.png)
