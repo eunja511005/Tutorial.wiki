@@ -169,8 +169,9 @@ mvn -version
 ```
 sudo yum install git
 git --version
+cd /home/opc
 mkdir git
-chmod 777 git
+chmod -R 777 git
 cd git
 git clone https://github.com/eunja511005/Tutorial.git
 cd Tutorial
