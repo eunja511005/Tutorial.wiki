@@ -114,3 +114,131 @@ public class GlobalExceptionHandler {
 }
 
 ```
+
+```
+package com.eun.tutorial.dto;
+
+import java.io.Serializable;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class ZthhErrorDTO implements Serializable{
+	private static final long serialVersionUID = -732467492044961075L;
+	
+	private Long id;
+    private String errorMessage;
+    private String createId;
+    private String createTime;
+    private String updateId;
+    private String updateTime;
+}
+
+```
+
+```
+package com.eun.tutorial.service;
+
+import java.util.List;
+
+import com.eun.tutorial.dto.ZthhErrorDTO;
+
+public interface ZthhErrorService {
+    void save(ZthhErrorDTO zthmError);
+    List<ZthhErrorDTO> getErrorList();
+}
+```
+
+```
+package com.eun.tutorial.service;
+
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.eun.tutorial.dto.ZthhErrorDTO;
+import com.eun.tutorial.mapper.CommonMapper;
+
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+@Service
+@Transactional
+public class ZthhErrorServiceImpl implements ZthhErrorService {
+
+	private final CommonMapper commonDao;
+	private static final Logger logger = LoggerFactory.getLogger(ZthhErrorServiceImpl.class);
+
+    @Override
+    public void save(ZthhErrorDTO zthmError) {
+    	commonDao.save(zthmError);
+    }
+
+    @Override
+    public List<ZthhErrorDTO> getErrorList() {
+        return commonDao.findAll();
+    }
+}
+```
+
+```
+package com.eun.tutorial.mapper;
+
+import java.util.List;
+
+import org.apache.ibatis.annotations.Mapper;
+
+import com.eun.tutorial.dto.ZthhErrorDTO;
+
+@Mapper
+public interface CommonMapper {
+	int save(ZthhErrorDTO zthmError);
+	List<ZthhErrorDTO> findAll();
+}
+
+```
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.eun.tutorial.mapper.CommonMapper">
+
+  <select id="findAll" resultType="com.eun.tutorial.dto.ZthhErrorDTO">
+  	SELECT id, error_message,
+  	       create_id, create_time, update_id, update_time
+    FROM zthh_error
+  </select>
+  
+  <select id="getError" parameterType="hashMap" resultType="com.eun.tutorial.dto.ZthhErrorDTO">
+  	SELECT id, error_message,
+  	       create_id, create_time, update_id, update_time
+  	FROM zthh_error 
+  	WHERE id = #{id, jdbcType=VARCHAR}
+  </select>
+  
+  <insert id="save" parameterType="com.eun.tutorial.dto.ZthhErrorDTO"> 
+    INSERT 
+    	INTO zthh_error (id, error_message,
+    	create_id, create_time, update_id, update_time)
+   		VALUES (error_seq.NEXTVAL,
+   		#{errorMessage, jdbcType=VARCHAR}, 
+   		#{createId, jdbcType=VARCHAR}, 
+   		to_char(sysdate,'yyyymmddhh24mmss'), 
+   		#{updateId, jdbcType=VARCHAR}, 
+   		to_char(sysdate,'yyyymmddhh24mmss')) 
+  </insert>  
+
+</mapper>
+```
