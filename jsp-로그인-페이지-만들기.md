@@ -2,16 +2,38 @@
 ```
 - 로그인 페이지 URL 설정
   . /Tutorial/src/main/java/com/eun/tutorial/config/MyWebSecurityConfigurerAdapter.java
+- 로그인 페이지는 인증없이 접근 가능하도록 세팅
+  . /Tutorial/src/main/java/com/eun/tutorial/config/MyWebSecurityConfigurerAdapter.java
 - 로그인 페이지 URL에 해당하는 controller 설정
   . /Tutorial/src/main/java/com/eun/tutorial/controller/MyWebInitController.java 
 - JSP 페이지 prefix, suffix 설정
   . /Tutorial/src/main/resources/application.properties
+- JSP 페이지 토큰 설정
+  . init.jsp 파일에 토큰 가져 오도록 설정
+  . signin.jsp 파일에 submit 버튼 클릭시 토큰 보내도록 세팅
+  . signin.jsp 파일에 정상 로그인시 index.html 파일로 가도록 세팅
+- json 형태 데이터 주고 받을 수 있도록 의존성 추가
+  . pom.xml 파일 수정
+- ajax로 로그인 요청 시 json 형태로 리턴
+
 ```
-![image](https://user-images.githubusercontent.com/118089135/230800607-a70bd106-611d-4f5c-8460-df2aa71056bf.png)
+!![image](https://user-images.githubusercontent.com/118089135/230835613-5e035bdf-f3cd-41cf-a2a1-40cf20d9204b.png)
 ---
-![image](https://user-images.githubusercontent.com/118089135/230800675-8c0b222f-affe-46f1-9a58-a84d0446f958.png)
+![image](https://user-images.githubusercontent.com/118089135/230836175-88c0e445-5b95-4a3d-ba61-29d22c10382f.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230835734-04c71f9c-0c7b-475f-9d2c-01af8c9a9653.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/230800728-c420adc7-343b-4e9d-87f4-5a68b5a76129.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230836665-58d6e345-d547-4e4e-9d8d-ddfa61237792.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230837282-d066ea4e-a5ac-4a1b-aad1-e2042c5ca5f9.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230837595-188d24c4-070f-478f-9083-7eedd981d7bb.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/230838096-bfb086ee-b56e-4cf2-981a-eebeb21c4c40.png)
+
+
 
 ### html 소스 다운 로드 및 프로젝트로 복사
 ```
