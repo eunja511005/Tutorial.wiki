@@ -8,6 +8,7 @@
 6. ZthhErrorServiceImpl 만들기
 7. CommonMapper 만들기
 8. CommonMapper.xml 만들기 
+9. 테이블 스키마 만들기
 ```
 ```
 package com.eun.tutorial.exception;
@@ -241,4 +242,38 @@ public interface CommonMapper {
   </insert>  
 
 </mapper>
+```
+
+```
+DROP SEQUENCE error_seq;
+
+CREATE SEQUENCE error_seq
+       INCREMENT BY 1
+       START WITH 1
+       MINVALUE 1
+       MAXVALUE 9999
+       NOCYCLE
+       NOCACHE
+       NOORDER;
+      
+SELECT error_seq.NEXTVAL FROM dual;   
+
+DROP TABLE zthh_error;
+CREATE TABLE zthh_error
+(
+    id             VARCHAR2(30),
+    error_message   VARCHAR2(4000),
+    create_id      VARCHAR2(30),
+    create_time    VARCHAR2(14),
+    update_id      VARCHAR2(30),
+    update_time    VARCHAR2(14),
+    CONSTRAINT zthh_error_pk PRIMARY KEY (id)
+);
+COMMENT ON TABLE zthh_error IS '에러 테이블';
+COMMENT ON COLUMN zthh_error.id IS '에러 ID';
+COMMENT ON COLUMN zthh_error.error_message IS '에러 메세지';
+COMMENT ON COLUMN zthh_error.create_id IS '생성자';
+COMMENT ON COLUMN zthh_error.create_time IS '생성시간';
+COMMENT ON COLUMN zthh_error.update_id IS '수정장';
+COMMENT ON COLUMN zthh_error.update_time IS '수정시간';
 ```
