@@ -182,6 +182,16 @@ git status
 ```
 ![image](https://user-images.githubusercontent.com/118089135/231019510-2f53cbe5-ecf5-4072-a765-a5bf215dc4de.png)
 
+### 톰캣 WAR 배포 설정
+```
+vi /usr/local/lib/tomcat/conf/server.xml
+Shigt g (제일 하단으로 이동)
+<Host name="localhost" ~~~~ 아래에 아래 내용 입력
+<Context path="/" docBase="/usr/local/lib/tomcat/webapps/demo-0.0.1-SNAPSHOT" reloadable="true" /> 
+
+[중요] 그래도 404 발생 : SpringBootServletInitializer를 메인 클래스에서 상속하도록 소스 변경 필요()
+web.xml에 Spring 웹 애플리케이션 컨텍스트(WebApplicationContext) 구성 하는 작업을 했다. 그 중에 대표적인 것이 서블릿 애플리케이션 컨텍스트([DispatcherServlet](https://docs.spring.io/spring-framework/docs/3.0.0.RC1/reference/html/ch15s02.html))를 web.xml에 등록 하는것과 동일한 역할 함
+```
 
 #### pom.xml 파일 수정 및 war 파일 생성 및 배
 ```
@@ -189,24 +199,28 @@ cd /home/opc/git/Tutorial
 git pull
 mvn install
 /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war 파일 생성 되면 정상
-vi /usr/local/lib/tomcat/conf/server.xml
-Shigt g (제일 하단으로 이동)
-<Host name="localhost" ~~~~ 아래에 아래 내용 입력
-<Context path="" docBase="/usr/local/lib/tomcat/webapps/demo-0.0.1-SNAPSHOT" reloadable="true" /> 
 mv /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war /usr/local/lib/tomcat/webapps
+mv /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war /usr/local/lib/tomcat/webapps/ROOT.war
 overwrite ? y
+ps -ef | grep tomcat
 cd /usr/local/lib/tomcat/webapps
 chmod 777 demo-0.0.1-SNAPSHOT.war
-/usr/local/lib/tomcat/bin/startup.sh
-tail -f /usr/local/lib/tomcat/logs/catalina.out
-/usr/local/lib/tomcat/bin/shutdown.sh
+/usr/local/lib/tomcat/bin/startup.sh ==> start
+tail -f /usr/local/lib/tomcat/logs/catalina.out  ==> waslog
+/usr/local/lib/tomcat/bin/shutdown.sh  ==> stop
 ps -ef | grep tomcat
 kill -9 74865
 
+아래 주소로 접속 
+http://193.123.233.105:8080/demo-0.0.1-SNAPSHOT/signinInit
+
+아래 주소로 접속 하려면(mv /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war /usr/local/lib/tomcat/webapps/ROOT.war)
+http://193.123.233.105:8080/signinInit
 
 ```
 ![image](https://user-images.githubusercontent.com/118089135/231019868-6137ddba-8240-4587-82c6-4d722a330989.png)
-
+---
+![image](https://user-images.githubusercontent.com/118089135/231033954-74d5b1ca-58e3-4290-87e3-d09b6ebe9009.png)
 
 
 ### 단축키 세팅
@@ -235,3 +249,7 @@ source ~/.bashrc
 
 ```
 ![image](https://user-images.githubusercontent.com/118089135/231028686-2bea763a-74cd-4864-ba72-3eb9bbecef5d.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/231029114-2304d939-e8d2-46bd-a4d0-253a7f36e098.png)
+---
+![image](https://user-images.githubusercontent.com/118089135/231029444-95b0e9ff-5016-44ae-b075-09eeb5dfcdce.png)
