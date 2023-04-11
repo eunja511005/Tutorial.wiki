@@ -17,13 +17,6 @@
 만약 특정 유저에게만 환경 변수를 영구적으로 적용하고 싶은 경우에는 ~/.bashrc 파일을 같은 방법으로 수정
 ```
 
-### 단축키 세팅
-```
-vi ~/.bashrc
-wq
-source ~/.bashrc
-```
-
 ### 자바 설치 하기
 ```
 1. 설치 파일 찾기
@@ -177,3 +170,68 @@ git clone https://github.com/eunja511005/Tutorial.git
 cd Tutorial
 git status
 ```
+
+### 오라클 접속 설정
+```
+- vi /home/opc/git/Tutorial/src/main/resources/application.properties
+- application.properties 파일에 설정된 /home/opc/download/Wallet 위치에 전자 지갑 업로드
+- cd /home/opc/download
+- mkdir Wallet
+- chmod -R 777 Wallet
+- upload from (D:/Users/ywbest/Downloads/Wallet_IFreedomDB20230331/*)
+```
+![image](https://user-images.githubusercontent.com/118089135/231019510-2f53cbe5-ecf5-4072-a765-a5bf215dc4de.png)
+
+
+#### pom.xml 파일 수정 및 war 파일 생성 및 배
+```
+cd /home/opc/git/Tutorial
+git pull
+mvn install
+/home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war 파일 생성 되면 정상
+vi /usr/local/lib/tomcat/conf/server.xml
+Shigt g (제일 하단으로 이동)
+<Host name="localhost" ~~~~ 아래에 아래 내용 입력
+<Context path="" docBase="/usr/local/lib/tomcat/webapps/demo-0.0.1-SNAPSHOT" reloadable="true" /> 
+mv /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war /usr/local/lib/tomcat/webapps
+overwrite ? y
+cd /usr/local/lib/tomcat/webapps
+chmod 777 demo-0.0.1-SNAPSHOT.war
+/usr/local/lib/tomcat/bin/startup.sh
+tail -f /usr/local/lib/tomcat/logs/catalina.out
+/usr/local/lib/tomcat/bin/shutdown.sh
+ps -ef | grep tomcat
+kill -9 74865
+
+
+```
+![image](https://user-images.githubusercontent.com/118089135/231019868-6137ddba-8240-4587-82c6-4d722a330989.png)
+
+
+
+### 단축키 세팅
+```
+vi ~/.bashrc
+Shift g
+alias start="/usr/local/lib/tomcat/bin/startup.sh"
+alias stop="/usr/local/lib/tomcat/bin/shutdown.sh"
+alias waslog="tail -f /usr/local/lib/tomcat/logs/catalina.out"
+esc
+:wq
+source ~/.bashrc
+```
+
+### 톰캣 관리자 콘솔
+```
+- http://193.123.233.105:8080/manager/html
+- 유저 생성
+  vi /usr/local/lib/tomcat/conf/tomcat-users.xml
+  제일 하단에 아래 내용 추가
+    <role rolename="manager-gui"/>
+    <user username="tomcat" password="Jw0713!@JwJw" roles="manager-gui"/>
+- 관리자 화면 접속시 403 오류 발생시 
+- vi /usr/local/lib/tomcat/webapps/manager/META-INF/context.xml
+- 아래 부분 주석 처리 필요
+
+```
+![image](https://user-images.githubusercontent.com/118089135/231028686-2bea763a-74cd-4864-ba72-3eb9bbecef5d.png)
