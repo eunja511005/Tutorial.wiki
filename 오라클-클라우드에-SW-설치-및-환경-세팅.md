@@ -186,8 +186,8 @@ git status
 ```
 vi /usr/local/lib/tomcat/conf/server.xml
 Shigt g (제일 하단으로 이동)
-<Host name="localhost" ~~~~ 아래에 아래 내용 입력
-<Context path="/" docBase="/usr/local/lib/tomcat/webapps/demo-0.0.1-SNAPSHOT" reloadable="true" /> 
+<Host name="localhost" ~~~~ 아래에 아래 내용 입력(ROOT.war 파일로 배포 하므로 아래 내용은 안해도 됨)
+<Context path="/" docBase="/usr/local/lib/tomcat/webapps/demo-0.0.1-SNAPSHOT" reloadable="true" />
 
 [중요] 그래도 404 발생 : SpringBootServletInitializer를 메인 클래스에서 상속하도록 소스 변경 필요()
 web.xml에 Spring 웹 애플리케이션 컨텍스트(WebApplicationContext) 구성 하는 작업을 했다. 그 중에 대표적인 것이 서블릿 애플리케이션 컨텍스트([DispatcherServlet](https://docs.spring.io/spring-framework/docs/3.0.0.RC1/reference/html/ch15s02.html))를 web.xml에 등록 하는것과 동일한 역할 함
@@ -242,7 +242,7 @@ source ~/.bashrc
   vi /usr/local/lib/tomcat/conf/tomcat-users.xml
   제일 하단에 아래 내용 추가
     <role rolename="manager-gui"/>
-    <user username="tomcat" password="Jw0713!@JwJw" roles="manager-gui"/>
+    <user username="tomcat" password="############" roles="manager-gui"/>
 - 관리자 화면 접속시 403 오류 발생시 
 - vi /usr/local/lib/tomcat/webapps/manager/META-INF/context.xml
 - 아래 부분 주석 처리 필요
