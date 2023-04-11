@@ -17,7 +17,7 @@
 - dbeaver 실행
 - Database > New Database Connection > Oracle 선택 > 
 - jdbc:oracle:thin:@데이터베이스 이름_medium?TNS_ADMIN=/전자지갑경로/Wallet_데이터베이스 이름/
-- jdbc:oracle:thin:@IFreedomDB20230331_medium?TNS_ADMIN=D:/Users/ywbest/Downloads/Wallet_IFreedomDB20230331
+- jdbc:oracle:thin:@IFreedomDB20230331_medium?TNS_ADMIN=D:/Users/######/Downloads/Wallet_IFreedomDB20230331
 - Edit Driver settins > Default port 1521->1522로 변경 > 
 - 반드시 전체 자르 파일을 추가 해야 SSL 오류 발생 안한다.
 - Test Connection 버튼을 클릭하여 정상 연결 확인
