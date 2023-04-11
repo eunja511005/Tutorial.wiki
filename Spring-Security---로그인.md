@@ -54,7 +54,7 @@ COMMENT ON COLUMN zthm_user.update_time IS '수정시간';
 ```
 - data.xml 파일에 아래 내용 추가
 
-insert into zthm_user(username, password, email, role, picture, enable, create_id, create_time, update_id, update_time) values('ywbest.park', '$2a$10$RWq20vPGyVlHLMxPCuyd6e9NFcqpCijj2MeWOMt/AcE4UcdN2qLZq', 'ywbest.park@gmail.com', 'sysadmin', '', '1', 'ywbest.park', to_char(sysdate,'yyyymmddhh24mmss'), 'ywbest.park', to_char(sysdate,'yyyymmddhh24mmss'));
+insert into zthm_user(username, password, email, role, picture, enable, create_id, create_time, update_id, update_time) values('#####.park', '$2a$10$RWq20vPGyVlHLMxPCuyd6e9NFcqpCijj2MeWOMt/AcE4UcdN2qLZq', '#####.park@gmail.com', 'sysadmin', '', '1', '#####.park', to_char(sysdate,'yyyymmddhh24mmss'), '#####.park', to_char(sysdate,'yyyymmddhh24mmss'));
 ```
 
 ### 4. 오라클 DB 서버 연결 정보, Mybatis 설정 정보 입력
@@ -62,7 +62,7 @@ insert into zthm_user(username, password, email, role, picture, enable, create_i
 - application.properties 파일에 아래 내용 추가
 
 # database
-spring.datasource.url=jdbc:oracle:thin:@IFreedomDB20230331_medium?TNS_ADMIN=D:/Users/ywbest/Downloads/Wallet_IFreedomDB20230331
+spring.datasource.url=jdbc:oracle:thin:@IFreedomDB20230331_medium?TNS_ADMIN=D:/Users/#####/Downloads/Wallet_IFreedomDB20230331
 spring.datasource.username=wasadmin
 spring.datasource.password=************
  
