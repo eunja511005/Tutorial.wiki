@@ -41,3 +41,4 @@
   * [[bootstrap 사용법]]
   * [[jsp 회원가입 페이지 만들기]]
   * [[Exception 처리]]
+  * [[ChatGPT 활용하여 회원 가입 이미지 추가]]
