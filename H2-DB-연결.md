@@ -1,7 +1,7 @@
 ### H2 접속
 ```
 - 접속 주소 : http://localhost:8080/h2-console
-- jdbc:h2:file:D:/Users/ywbest/H2Datas
+- jdbc:h2:file:D:/Users/######/H2Datas
 - sa
 - 비번 없이 접속 됨
 ```
