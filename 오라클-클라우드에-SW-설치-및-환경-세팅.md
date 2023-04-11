@@ -178,7 +178,7 @@ git status
 - cd /home/opc/download
 - mkdir Wallet
 - chmod -R 777 Wallet
-- upload from (D:/Users/ywbest/Downloads/Wallet_IFreedomDB20230331/*)
+- upload from (D:/Users/#####/Downloads/Wallet_IFreedomDB20230331/*)
 ```
 ![image](https://user-images.githubusercontent.com/118089135/231019510-2f53cbe5-ecf5-4072-a765-a5bf215dc4de.png)
 
