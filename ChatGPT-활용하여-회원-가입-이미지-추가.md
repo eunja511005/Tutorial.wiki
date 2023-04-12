@@ -38,3 +38,17 @@ can you add multi image files upload function to below code?
 
 pleas edit above code to send multi image files.
 ```
+
+```
+can i add user's image in nav?
+
+can I set spring boot application.properties to show images on a server?
+
+i added it like below but 404 error occurred.
+
+upload directory is not in Mapped to ResourceHttpRequestHandler.
+
+how can I set the text by jquery?
+
+when i click user-info span, i want to logout. can you edit code for me?
+```
