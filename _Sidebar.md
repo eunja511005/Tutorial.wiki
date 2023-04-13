@@ -1,4 +1,5 @@
 ### [[기본 환경 세팅]]
+  * [[리눅스 명령어]]
   * [[GitHub]]
   * [[Spring Boot]]
   * [[Eclipse]]
