@@ -65,4 +65,10 @@ public class MainController {
 ![image](https://user-images.githubusercontent.com/118089135/230896594-b7da90cc-ec59-4211-a18d-acd4038df9a8.png)
 
 ### 인코딩 UTF-8 설정
+```
+Window > Preferences > General > Workspace
+Window > Preferences > Web > CSS
+Window > Preferences > Web > HTML
+Window > Preferences > Web > JSP
+```
 https://angelplayer.tistory.com/165
