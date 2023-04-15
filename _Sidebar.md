@@ -3,6 +3,7 @@
   * [[리눅스 명령어]]
   * [[Visual Studio Code 사용법]]
   * [[부트스트랩 플러그인]]
+  * [[JSP 기본 구조(CSS, JavaScript)]]
 
 ### [[기본 환경 세팅]]
   * [[GitHub]]
