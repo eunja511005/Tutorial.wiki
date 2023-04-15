@@ -63,3 +63,6 @@ public class MainController {
 
 ### serialVersionUID 자동 생성
 ![image](https://user-images.githubusercontent.com/118089135/230896594-b7da90cc-ec59-4211-a18d-acd4038df9a8.png)
+
+### 인코딩 UTF-8 설정
+https://angelplayer.tistory.com/165
