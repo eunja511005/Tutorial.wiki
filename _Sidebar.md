@@ -4,6 +4,7 @@
   * [[Visual Studio Code 사용법]]
   * [[부트스트랩 플러그인]]
   * [[JSP 기본 구조(CSS, JavaScript)]]
+  * [[CLOB 데이터 저장시 ORA-03146: TTC 오류]]
 
 ### [[기본 환경 세팅]]
   * [[GitHub]]
