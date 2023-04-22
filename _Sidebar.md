@@ -6,6 +6,7 @@
   * [[JSP 기본 구조(CSS, JavaScript)]]
   * [[CLOB 데이터 저장시 ORA-03146: TTC 오류]]
   * [[화면 스타일 모드 설정]]
+  * [[ajax response 처리 text & json]]
 
 ### [[기본 환경 세팅]]
   * [[GitHub]]
