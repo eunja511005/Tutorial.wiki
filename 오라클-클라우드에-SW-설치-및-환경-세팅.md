@@ -253,3 +253,16 @@ source ~/.bashrc
 ![image](https://user-images.githubusercontent.com/118089135/231029114-2304d939-e8d2-46bd-a4d0-253a7f36e098.png)
 ---
 ![image](https://user-images.githubusercontent.com/118089135/231029444-95b0e9ff-5016-44ae-b075-09eeb5dfcdce.png)
+
+### Crontab 설치 - CentOS
+```
+# cron 설치(첫번째 명령어에서 시간 한참 걸림)
+sudo yum update -y
+sudo yum install -y cronie
+# cron 시작
+sudo systemctl start crond
+# cron systemctl 활성화
+sudo systemctl enable crond
+# cron systemctl 등록 확인
+sudo systemctl list-unit-files | grep crond
+```
