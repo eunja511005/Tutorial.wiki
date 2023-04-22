@@ -9,6 +9,7 @@
   * [[ajax response 처리 text & json]]
   * [[로그인 성공 실패시 json 리턴]]
   * [[오라클 시간 관련]]
+  * [[GitHub 수정 내용 되돌리기]]
 
 ### [[기본 환경 세팅]]
   * [[GitHub]]
