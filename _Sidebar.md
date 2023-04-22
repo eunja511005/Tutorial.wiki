@@ -7,6 +7,7 @@
   * [[CLOB 데이터 저장시 ORA-03146: TTC 오류]]
   * [[화면 스타일 모드 설정]]
   * [[ajax response 처리 text & json]]
+  * [[로그인 성공 실패시 json 리턴]]
 
 ### [[기본 환경 세팅]]
   * [[GitHub]]
