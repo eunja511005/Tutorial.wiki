@@ -4,3 +4,20 @@
 
 ### response json 형태
 ![image](https://user-images.githubusercontent.com/118089135/233758094-fdfb877a-31ed-488d-a6d5-1da911c038df.png)
+
+###
+```
+processData 란?
+기본값은 true다.
+
+ajax 통신을 통해 데이터를 전송할때, 기본적으로 key와 value값을 Query String으로 변환해서 보낸다. 
+
+데이터 값에 따라 (key=value&key=value) 또는 (key:value, key:value) 이런 식으로 보내게되는데,
+이때 이 processData가 false로 되어 있으면 Query String으로 설정하지 않는다.
+
+processData는 파일 전송 시에 사용한다고 한다.
+
+그래서 processData를 false하고 데이터를 보낸 후 피들러를 확인해보면 [object object]로 찍힌다.
+
+processData값을 지워서 해결했다.
+```
