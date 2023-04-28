@@ -1,3 +1,30 @@
+### 적용 방법
+```
+1. form 태그에 novalidate 속성 추가
+<form id="newCodeMappingForm" novalidate>
+
+2. 원한는 input 필드에 required 속성 추가
+          <div class="mb-3">
+            <label for="codeMappingName" class="form-label">Code Mapping Name</label><span class="text-danger">*</span></label>
+			<select class="form-select form-select-sm" id="codeMappingName" name="codeMappingName" required>
+			  <option value="">Select an option...</option>
+			</select>            
+          </div>
+
+3. ajax 호출 전에 validation 체크
+  $('#newCodeMappingModal .modal-footer button.btn-primary').on('click', function() {
+	var form = $('#newCodeMappingForm')[0];
+	if (form.checkValidity() === false) {
+		event.preventDefault();
+		event.stopPropagation();
+	}
+	form.classList.add('was-validated');
+	if (form.checkValidity() === true) {
+		save();
+	}
+  });
+```
+
 ### is it possible validation check with bootstrap?
 ![image](https://user-images.githubusercontent.com/118089135/235204403-ec838211-3ede-4dfa-8e85-050f3626d670.png)
 ```
