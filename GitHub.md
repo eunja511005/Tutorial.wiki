@@ -51,3 +51,17 @@
 git config --global core.editor "'D:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"
 ```
 ![image](https://user-images.githubusercontent.com/118089135/230801445-4dda3906-111d-4cde-9de5-44c319dae1e1.png)
+
+### 초기 프로젝트 업로드
+```
+d:
+cd D:\Users\ywbes\git\ 
+git clone https://github.com/eunja511005/AutoCoding.git
+cd AutoCoding
+git status
+D:\Users\ywbes\git\Tutorial 하위 모든 내용을 D:\Users\ywbes\git\AutoCoding 하위에 모두 복사(중요 : .git 디렉토리는 복사하면 안됨)
+git status
+git commit
+git push
+
+```
