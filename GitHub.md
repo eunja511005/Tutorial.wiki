@@ -60,8 +60,13 @@ git clone https://github.com/eunja511005/AutoCoding.git
 cd AutoCoding
 git status
 D:\Users\ywbes\git\Tutorial 하위 모든 내용을 D:\Users\ywbes\git\AutoCoding 하위에 모두 복사(중요 : .git 디렉토리는 복사하면 안됨)
+git remote -v (업로드 레파지토리 확인)
 git status
+git add *
+git status 
 git commit
 git push
-
+git config --list
+깃헙 웹화면에서 업로드 잘 되었는지 확인
+이클립스에서 신규 워크스페이스 열고 Import Projects from file system or Archive > D:\Users\ywbes\git\AutoCoding 선택
 ```
