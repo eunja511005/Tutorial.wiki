@@ -197,7 +197,9 @@ web.xml에 Spring 웹 애플리케이션 컨텍스트(WebApplicationContext) 구
 ```
 cd /home/opc/git/Tutorial
 git pull
-mvn install
+mvn clean
+mvn clean install
+mvn package
 /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war 파일 생성 되면 정상
 mv /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war /usr/local/lib/tomcat/webapps
 mv /home/opc/git/Tutorial/target/demo-0.0.1-SNAPSHOT.war /usr/local/lib/tomcat/webapps/ROOT.war
