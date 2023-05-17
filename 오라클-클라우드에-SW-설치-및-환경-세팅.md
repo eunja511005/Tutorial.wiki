@@ -259,6 +259,16 @@ source ~/.bashrc
 ---
 ![image](https://user-images.githubusercontent.com/118089135/231029444-95b0e9ff-5016-44ae-b075-09eeb5dfcdce.png)
 
+### 파일 업로드 디렉토리 생성
+```
+cd /home
+mkdir user
+cd user
+mkdir static
+cd ..
+chmod -R 777 user
+```
+
 ### Crontab 설치 - CentOS
 ```
 # cron 설치(첫번째 명령어에서 시간 한참 걸림)
