@@ -42,8 +42,9 @@ su - root
 vi /etc/profile
 Shift + g
 i
-JAVA_HOME=/home/opc/java/openjdk-8u342-b07
-JRE_HOME=$JAVA_HOME/jre
+export JAVA_HOME=/home/opc/java/openjdk-8u342-b07
+export JRE_HOME=$JAVA_HOME/jre
+export PATH=$PATH:$JAVA_HOME/bin
 Esc
 wq
 source /etc/profile
@@ -51,10 +52,12 @@ source /etc/profile
 5. 설치 확인
 java -version
 ```
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/7b40bbaa-22d4-4daf-9407-4b0b71bba040)
+
 
 ### 톰캣 설치 하기
 ```
-1. 톰캣 설치 파일 찾기
+1. 톰캣 설치 파일 찾기(주소 계속 바뀌므로 아래 싸이트 들어가서 복사 할것)
 https://tomcat.apache.org/download-80.cgi
 Core > tar.gz > 우클릭 > Copy Link Address
 
@@ -64,10 +67,10 @@ wget https://dlcdn.apache.org/tomcat/tomcat-8/v8.5.87/bin/apache-tomcat-8.5.87.t
 
 3. 압축 해제
 cd /home/opc/
-tar -zxvf /home/opc/download/apache-tomcat-8.5.87.tar.gz
-mv /home/opc/apache-tomcat-8.5.87 /usr/local/lib
+tar -zxvf /home/opc/download/apache-tomcat-8.5.88.tar.gz
+mv /home/opc/apache-tomcat-8.5.88 /usr/local/lib
 cd /usr/local/lib
-mv /usr/local/lib/apache-tomcat-8.5.87 /usr/local/lib/tomcat
+mv /usr/local/lib/apache-tomcat-8.5.88 /usr/local/lib/tomcat
 
 4. 환경변수 잡아주기
 vi /etc/profile
@@ -166,14 +169,14 @@ cd /home/opc
 mkdir git
 chmod -R 777 git
 cd git
-git clone https://github.com/eunja511005/Tutorial.git
-cd Tutorial
+git clone https://github.com/eunja511005/AutoCoding.git
+cd AutoCoding
 git status
 ```
 
 ### 오라클 접속 설정
 ```
-- vi /home/opc/git/Tutorial/src/main/resources/application.properties
+- vi /home/opc/git/AutoCoding/src/main/resources/application.properties
 - application.properties 파일에 설정된 /home/opc/download/Wallet 위치에 전자 지갑 업로드
 - cd /home/opc/download
 - mkdir Wallet
@@ -195,7 +198,7 @@ web.xml에 Spring 웹 애플리케이션 컨텍스트(WebApplicationContext) 구
 
 #### pom.xml 파일 수정 및 war 파일 생성 및 배
 ```
-cd /home/opc/git/Tutorial
+cd /home/opc/git/AutoCoding
 git pull
 mvn clean
 mvn clean install
