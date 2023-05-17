@@ -189,7 +189,7 @@ git status
 ```
 vi /usr/local/lib/tomcat/conf/server.xml
 Shigt g (제일 하단으로 이동)
-<Host name="localhost" ~~~~ 아래에 아래 내용 입력(ROOT.war 파일로 배포 하므로 아래 내용은 안해도 됨)
+<Host name="localhost" ~~~~ 아래에 아래 내용 입력(ROOT.war 파일로 배포 하므로 docBase는 안해도 됨)
 <Context path="/" docBase="/usr/local/lib/tomcat/webapps/demo-0.0.1-SNAPSHOT" reloadable="true" />
 
 [중요] 그래도 404 발생 : SpringBootServletInitializer를 메인 클래스에서 상속하도록 소스 변경 필요()
