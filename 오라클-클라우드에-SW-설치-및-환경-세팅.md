@@ -196,7 +196,7 @@ Shigt g (제일 하단으로 이동)
 web.xml에 Spring 웹 애플리케이션 컨텍스트(WebApplicationContext) 구성 하는 작업을 했다. 그 중에 대표적인 것이 서블릿 애플리케이션 컨텍스트([DispatcherServlet](https://docs.spring.io/spring-framework/docs/3.0.0.RC1/reference/html/ch15s02.html))를 web.xml에 등록 하는것과 동일한 역할 함
 ```
 
-#### pom.xml 파일 수정 및 war 파일 생성 및 배
+#### pom.xml 파일 수정 및 war 파일 생성 및 배포
 ```
 cd /home/opc/git/AutoCoding
 git pull
