@@ -1,7 +1,10 @@
 -- 테이블스페이스 정보 조회 
+```
 SELECT * FROM DBA_TABLESPACES; 
+```
 
 -- 테이블스페이스별 용량 확인 쿼리문(MB 단위)
+```
 select   substr(a.tablespace_name,1,30) tablespace,
          round(sum(a.total1)/1024/1024,1) "TotalMB",
          round(sum(a.total1)/1024/1024,1)-round(sum(a.sum1)/1024/1024,1) "UsedMB",
@@ -17,3 +20,4 @@ from
           group by tablespace_name) a
 group by a.tablespace_name
 order by tablespace;
+```
