@@ -281,3 +281,90 @@ sudo systemctl enable crond
 # cron systemctl 등록 확인
 sudo systemctl list-unit-files | grep crond
 ```
+
+### sqlplus 설치
+```
+1. 서버 OS 커널 버젼 확인 : 
+uname -a
+cat /etc/redhat-release
+cat /etc/*release*
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/9938dd6a-b26a-4218-99be-6adc96f2b508)
+
+2. 다운 로드 파일 찾기 : https://www.oracle.com/kr/database/technologies/instant-client/downloads.html
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/02671801-897d-428f-a589-2e5a25698898)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/b81cd56e-c4fa-4a95-b788-8b774785337a)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/38c8d592-00c9-412f-8f52-0d391a6b613f)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/a74aeae5-fc13-44b6-a26f-6cbd37583e98)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/935ff3e7-c0f0-48a6-b5bf-6a0a47fbfa14)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/f5ab4e43-d0b6-4ad5-93f2-6337615c8d8c)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/524bcfb8-4a48-4d5c-8fe0-b4879fb84002)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/431769a4-a1bf-4b81-9e57-1dc2c043abcc)
+
+
+3. 다운 받기
+cd /home/opc/download
+wget https://yum.oracle.com/repo/OracleLinux/OL8/oracle/instantclient21/x86_64/getPackage/oracle-instantclient-basic-21.1.0.0.0-1.x86_64.rpm
+wget https://yum.oracle.com/repo/OracleLinux/OL8/oracle/instantclient21/x86_64/getPackage/oracle-instantclient-sqlplus-21.1.0.0.0-1.x86_64.rpm
+
+wget https://download.oracle.com/otn_software/linux/instantclient/1919000/oracle-instantclient19.19-basic-19.19.0.0.0-1.x86_64.rpm
+wget https://download.oracle.com/otn_software/linux/instantclient/1919000/oracle-instantclient19.19-sqlplus-19.19.0.0.0-1.x86_64.rpm
+
+4. 설치
+ll
+yum install -y oracle-instantclient-basic-21.1.0.0.0-1.x86_64.rpm
+yum install -y oracle-instantclient-sqlplus-21.1.0.0.0-1.x86_64.rpm
+
+yum install -y oracle-instantclient19.19-basic-19.19.0.0.0-1.x86_64.rpm
+yum install -y oracle-instantclient19.19-sqlplus-19.19.0.0.0-1.x86_64.rpm
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/b15d2dc7-f877-43cc-be9e-f60c89708736)
+---
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/6f62f99f-f4fc-4c83-9062-6c8dba8d7f55)
+
+5. 환경변수 잡아주기
+su - root
+vi /etc/profile
+Shift + g
+i
+export ORACLE_HOME=/usr/lib/oracle/21/client64
+export TNS_ADMIN=/usr/lib/oracle/21/client64/network/admin
+export LD_LIBRARY_PATH=$ORACLE_HOME/lib:$LD_LIBRARY_PATH
+export PATH=$ORACLE_HOME/bin:$PATH
+export NLS_LANG=KOREAN_KOREA.AL32UTF8
+Esc
+:wq
+source /etc/profile
+
+6. tnsnames.ora 파일 생성
+아래 파일 내용 참고
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/52dbdc8b-2c71-4a57-a59e-bf156b9185f0)
+
+mkdir network
+cd network
+mkdir admin
+cd mentwork
+vi tnsnames.ora
+
+vi $ORACLE_HOME/network/admin/tnsnames.ora
+![image](https://github.com/eunja511005/Tutorial/assets/118089135/1dd8fe3f-fb24-44a1-96a6-9faa125afd83)
+
+
+7. 접속 확인
+cd $ORACLE_HOME/network/admin
+sqlplus username/password@IFreedomDB20230331_medium
+
+
+
+yum list oracle-instantclient*
+
+
+
+```
