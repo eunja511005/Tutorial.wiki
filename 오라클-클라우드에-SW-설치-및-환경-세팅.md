@@ -322,6 +322,9 @@ ll
 yum install -y oracle-instantclient-basic-21.1.0.0.0-1.x86_64.rpm
 yum install -y oracle-instantclient-sqlplus-21.1.0.0.0-1.x86_64.rpm
 
+rpm -e oracle-instantclient-sqlplus-21.1.0.0.0-1.x86_64
+rpm -e oracle-instantclient-basic-21.1.0.0.0-1.x86_64
+
 yum install -y oracle-instantclient19.19-basic-19.19.0.0.0-1.x86_64.rpm
 yum install -y oracle-instantclient19.19-sqlplus-19.19.0.0.0-1.x86_64.rpm
 ---
