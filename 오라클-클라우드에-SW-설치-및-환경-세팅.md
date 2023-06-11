@@ -322,8 +322,13 @@ ll
 yum install -y oracle-instantclient-basic-21.1.0.0.0-1.x86_64.rpm
 yum install -y oracle-instantclient-sqlplus-21.1.0.0.0-1.x86_64.rpm
 
+(기존 버젼 삭제)
 rpm -e oracle-instantclient-sqlplus-21.1.0.0.0-1.x86_64
 rpm -e oracle-instantclient-basic-21.1.0.0.0-1.x86_64
+
+(기존 버젼 삭제)
+rpm -e oracle-instantclient19.19-sqlplus-19.19.0.0.0-1.x86_64
+rpm -e oracle-instantclient19.19-basic-19.19.0.0.0-1.x86_64
 
 yum install -y oracle-instantclient19.19-basic-19.19.0.0.0-1.x86_64.rpm
 yum install -y oracle-instantclient19.19-sqlplus-19.19.0.0.0-1.x86_64.rpm
@@ -337,11 +342,13 @@ su - root
 vi /etc/profile
 Shift + g
 i
-export ORACLE_HOME=/usr/lib/oracle/21/client64
+export ORACLE_BASE=/usr/lib/oracle/19.19/client64
+export ORACLE_HOME=/usr/lib/oracle/19.19/client64
 export TNS_ADMIN=/usr/lib/oracle/21/client64/network/admin
 export LD_LIBRARY_PATH=$ORACLE_HOME/lib:$LD_LIBRARY_PATH
 export PATH=$ORACLE_HOME/bin:$PATH
 export NLS_LANG=KOREAN_KOREA.AL32UTF8
+export ORACLE_BASE ORACLE_HOME PATH LD_LIBRARY_PATH JAVA_HOME
 Esc
 :wq
 source /etc/profile
@@ -368,6 +375,12 @@ sqlplus username/password@IFreedomDB20230331_medium
 
 yum list oracle-instantclient*
 
-
+sudo dnf install oracle-instantclient-release-el8
+sudo dnf install oracle-instantclient-basic
+sudo dnf install oracle-instantclient-sqlplus
+sudo dnf install oracle-instantclient-tools
+sudo dnf install oracle-instantclient-devel
+sudo dnf install oracle-instantclient-jdbc
+sudo dnf install oracle-instantclient-odbc
 
 ```
